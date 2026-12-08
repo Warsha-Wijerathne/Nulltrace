@@ -76,7 +76,7 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 140px 8% 100px;
+    padding: 50px 10% 40px;
     overflow: hidden;
     background:
         radial-gradient(
@@ -97,98 +97,491 @@ html {
     z-index: 2;
 }
 
-.about-hero-content .section-index {
-    margin-bottom: 25px;
+.about-eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
 }
 
-.about-hero h1 {
+.intro-text {
+    color: var(--white);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.hero-title {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(42px, 7vw, 82px);
-    line-height: 1.1;
-    margin-bottom: 25px;
-    letter-spacing: 2px;
+    font-size: clamp(45px, 7vw, 95px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin-bottom: 35px;
+    color:#00e5f2
 }
 
-.about-hero h1 span {
-    color: var(--about-red);
+.hero-title span {
     display: block;
 }
 
-.about-hero-content > p {
-    max-width: 650px;
-    color: var(--about-silver);
-    font-family: 'Rajdhani', sans-serif;
-    font-size: clamp(19px, 2vw, 23px);
-    line-height: 1.7;
+.outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ff3155;
 }
 
-.about-hero .hero-tagline {
-    color: var(--about-blue);
-    font-family: 'Orbitron', sans-serif;
+.hero-role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--cyan);
     font-size: 13px;
-    letter-spacing: 4px;
-    margin-top: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
 }
 
-/* ---------- HERO RADAR ---------- */
+.role-line {
+    width: 35px;
+    height: 2px;
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+}
+
+.hero-description {
+    max-width: 520px;
+    color: var(--white);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* SECTION SEPARATOR */
+.section-container {
+    border-top: 1px solid rgba(0, 229, 242, 0.25);
+    box-shadow: 0 -5px 20px rgba(0, 229, 242, 0.025);
+}
+
+/* =========================================
+   NULLTRACE - DIGITAL FORENSICS HUD
+   Replaces the circular radar design
+========================================= */
+
+/* Main identity scanner panel */
 
 .about-radar {
     position: absolute;
-    right: 8%;
     top: 50%;
+    right: 7%;
     transform: translateY(-50%);
-    width: 280px;
-    height: 280px;
-    border: 1px solid rgba(0, 127, 158, 0.35);
-    border-radius: 50%;
-    opacity: 0.75;
+
+    width: min(45vw, 640px);
+    height: 420px;
+
+    border: 1px solid transparent;
+    border-radius: 0;
+
+    clip-path: polygon(
+        7% 0,
+        83% 0,
+        87% 5%,
+        100% 5%,
+        100% 88%,
+        92% 100%,
+        12% 100%,
+        0 88%,
+        0 13%
+    );
+
+    background:
+        linear-gradient(145deg, #0b1820, #05080c 75%) padding-box,
+        linear-gradient(135deg, var(--cyan), #17323d 55%, var(--red)) border-box;
+
+    box-shadow:
+        0 0 35px #00e5f21c,
+        inset 0 0 35px #00e5f20c;
+
+    display: block;
+    z-index: 2;
+    overflow: hidden;
 }
 
-.about-radar::before,
+/* Technical panel details */
+
+.about-radar::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid #00e5f233;
+
+    clip-path: polygon(
+        7% 0,
+        83% 0,
+        87% 5%,
+        100% 5%,
+        100% 88%,
+        92% 100%,
+        12% 100%,
+        0 88%,
+        0 13%
+    );
+}
+
 .about-radar::after {
     content: "";
     position: absolute;
-    inset: 12%;
-    border: 1px solid rgba(0, 127, 158, 0.35);
-    border-radius: 50%;
-}
 
-.about-radar::after {
-    inset: 28%;
-}
+    top: 20%;
+    left: 14%;
+    right: 9%;
 
-.about-radar .radar-line {
-    position: absolute;
-    width: 100%;
     height: 1px;
-    top: 50%;
-    left: 0;
-    background: rgba(0, 127, 158, 0.4);
-}
-
-.about-radar .radar-sweep {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 260deg,
-        rgba(0, 127, 158, 0.25) 360deg
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        var(--cyan),
+        transparent
     );
-    animation: radarSweep 5s linear infinite;
+
+    box-shadow: 0 0 12px var(--cyan);
 }
 
-@keyframes radarSweep {
-    from {
-        transform: rotate(0deg);
+/* Remove circular radar elements */
+
+.about-radar-ring,
+.about-radar-sweep,
+.about-radar-point {
+    display: none;
+}
+
+/* Identity heading */
+
+.radar-caption {
+    position: absolute;
+
+    top: 10%;
+    left: 17%;
+    right: 10%;
+
+    color: var(--white);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+
+    padding: 0 0 18px 15px;
+    border-bottom: 1px solid #00e5f244;
+
+    z-index: 5;
+}
+
+/* Fingerprint scanning area */
+
+.about-radar-core {
+    position: absolute;
+
+    left: 14%;
+    top: 29%;
+
+    width: 29%;
+    height: 55%;
+
+    border: 1px solid var(--cyan);
+    border-radius: 0;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #00e5f21c,
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 20px #00e5f222,
+        inset 0 0 20px #00e5f211;
+
+    overflow: hidden;
+}
+
+/* Fingerprint-style pattern */
+
+.about-radar-core::before {
+    content: "";
+    position: absolute;
+
+    inset: 8%;
+
+    background:
+        repeating-radial-gradient(
+            ellipse at 50% 50%,
+            transparent 0 4px,
+            #00e5f2bb 4.7px 5.5px,
+            transparent 6px 9px
+        );
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 35%,
+        transparent 75%
+    );
+
+    opacity: 0.85;
+    animation: fingerprintPulse 3s ease-in-out infinite;
+}
+
+/* Red fingerprint scan beam */
+
+.about-radar-core span {
+    position: absolute;
+
+    display: block;
+    width: 110%;
+    height: 2px;
+
+    left: -5%;
+    top: 50%;
+
+    border-radius: 0;
+    background: var(--red);
+
+    box-shadow:
+        0 0 8px var(--red),
+        0 0 18px var(--red);
+
+    animation: fingerprintScan 3s ease-in-out infinite;
+    z-index: 3;
+}
+
+/* Scanner corner brackets */
+
+.about-radar-core {
+    outline: 1px solid #00e5f244;
+    outline-offset: 8px;
+}
+
+/* Identity information panel */
+
+.about-hero-footer {
+    position: absolute;
+
+    right: 10%;
+    bottom: 28%;
+
+    width: 20%;
+    min-width: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    z-index: 5;
+
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* PROFILE / 001 */
+
+.about-hero-footer span:first-child {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+/* DISCOVER WHAT REMAINS HIDDEN */
+
+.about-hero-footer span:nth-child(2) {
+    color: var(--white);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* SCROLL TO EXPLORE */
+
+.about-hero-footer span:last-child {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    padding: 10px 13px;
+
+    border: 1px solid #00e5f277;
+
+    clip-path: polygon(
+        8% 0,
+        100% 0,
+        100% 80%,
+        92% 100%,
+        0 100%,
+        0 20%
+    );
+}
+
+/* Small red and cyan panel indicators */
+
+.about-radar .about-radar-core::after {
+    content: "SCANNING";
+    position: absolute;
+
+    bottom: 8px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* Animations */
+
+@keyframes fingerprintScan {
+    0%, 100% {
+        top: 15%;
+        opacity: 0.5;
     }
-    to {
-        transform: rotate(360deg);
+
+    50% {
+        top: 85%;
+        opacity: 1;
     }
 }
+
+@keyframes fingerprintPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+/* =========================================
+   RESPONSIVE HUD
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .about-hero-content {
+        width: 58%;
+    }
+
+    .about-radar {
+        width: 43vw;
+        height: 340px;
+        right: 4%;
+        opacity: 0.9;
+    }
+
+    .about-hero-footer {
+        right: 7%;
+        width: 18%;
+        min-width: 145px;
+    }
+
+    .radar-caption {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .about-hero {
+        min-height: 950px;
+        padding: 85px 7% 330px;
+    }
+
+    .about-hero-content {
+        width: 100%;
+    }
+
+    .about-radar {
+        top: auto;
+        bottom: 100px;
+        left: 7%;
+        right: auto;
+
+        transform: none;
+
+        width: 86%;
+        height: 270px;
+    }
+
+    .about-radar-core {
+        left: 9%;
+        top: 28%;
+        width: 30%;
+        height: 55%;
+    }
+
+    .radar-caption {
+        left: 15%;
+        top: 9%;
+        font-size: 12px;
+    }
+
+    .about-hero-footer {
+        right: 9%;
+        bottom: 24%;
+        width: 42%;
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .about-hero-footer span:nth-child(2) {
+        font-size: 13px;
+    }
+
+    .about-hero-footer span:last-child {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .about-hero {
+        min-height: 900px;
+    }
+
+    .about-radar {
+        height: 240px;
+    }
+
+    .radar-caption {
+        font-size: 10px;
+    }
+
+    .about-hero-footer {
+        width: 43%;
+        bottom: 23%;
+    }
+
+    .about-hero-footer span:nth-child(2) {
+        font-size: 11px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-radar-core::before,
+    .about-radar-core span {
+        animation: none;
+    }
+}
+
 
 /* ---------- INTRODUCTION ---------- */
+
+.section-container {
+    padding: 50px 40px;
+}
 
 .intro-layout {
     display: grid;
@@ -227,22 +620,66 @@ html {
     border-bottom: 3px solid var(--about-blue);
 }
 
+/* NULLTRACE PROFILE PHOTOGRAPH */
+
 .profile-placeholder {
-    min-height: 380px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-        linear-gradient(
-            rgba(5, 8, 12, 0.3),
-            rgba(5, 8, 12, 0.8)
-        ),
-        radial-gradient(
-            circle,
-            rgba(0, 127, 158, 0.3),
-            rgba(5, 8, 12, 0.95)
-        );
+    position: relative;
+    padding: 0;
+    min-height: 390px;
     overflow: hidden;
+    background: #05080c;
+}
+
+.profile-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    filter: contrast(1.08) brightness(0.85);
+
+    transition: transform 0.5s ease;
+}
+
+.profile-frame:hover .profile-photo {
+    transform: scale(1.04);
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 8, 12, 0.65),
+        transparent 35%,
+        transparent 65%,
+        rgba(5, 8, 12, 0.85)
+    );
+
+    z-index: 2;
+}
+
+.photo-overlay span {
+    color: #00e5f2;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.photo-overlay span:last-child {
+    color: #ff1744;
+    align-self: flex-end;
 }
 
 .profile-initial {
@@ -299,6 +736,12 @@ html {
     font-size: 17px;
 }
 
+/* SECTION SEPARATOR */
+.section-container {
+    border-top: 1px solid rgba(0, 229, 242, 0.25);
+    box-shadow: 0 -5px 20px rgba(0, 229, 242, 0.025);
+}
+
 /* ---------- MY STORY ---------- */
 
 .my-story {
@@ -335,39 +778,6 @@ html {
     margin: 0;
 }
 
-/* ---------- WHY CYBERSECURITY ---------- */
-
-.why-cyber {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-}
-
-.why-cyber-content p {
-    margin-bottom: 18px;
-}
-
-.why-cyber-visual {
-    min-height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid var(--about-border);
-    background:
-        radial-gradient(
-            circle,
-            rgba(0, 127, 158, 0.16),
-            transparent 65%
-        );
-}
-
-.why-cyber-visual .visual-symbol {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 110px;
-    color: var(--about-blue);
-    text-shadow: 0 0 35px rgba(0, 127, 158, 0.6);
-}
 
 /* ---------- AREAS OF INTEREST ---------- */
 
@@ -675,7 +1085,68 @@ html {
         padding: 23px 20px;
     }
 }
+/* =================================
+   HERO FOOTER
+================================= */
 
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 10%;
+    right: 10%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #62717b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   CONTENT SECTIONS
+================================= */
+
+.content-section {
+    padding: 120px 10%;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-content h2,
+.contact-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.accent-text {
+    color: var(--red);
+}
+
+.section-content > p {
+    color: var(--grey);
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.skill-placeholder {
+    padding: 30px;
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    letter-spacing: 3px;
+}
 /* ---------- REDUCED MOTION ACCESSIBILITY ---------- */
 
 @media (prefers-reduced-motion: reduce) {
